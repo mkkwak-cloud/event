@@ -1,4 +1,4 @@
-﻿# 매주 월요일 09:00 작업 스케줄러가 실행 (못 돌면 PC 켜진 뒤·로그인 때 자동 보충): 수집 -> 대시보드 빌드 -> 게시·Notion 동기화
+﻿# 매주 월요일 09:00 작업 스케줄러가 실행 (못 돌면 PC 켜진 뒤·로그인 때 자동 보충): 수집 -> 대시보드 빌드 -> 게시
 $ErrorActionPreference = 'Continue'
 $proj = 'E:\12. 일반Project\event'
 $root = Join-Path $proj 'scripts'
@@ -24,12 +24,6 @@ if ($LASTEXITCODE -ne 0) { "[$(Get-Date)] 수집 실패 - 중단" | Out-File $lo
 py build_dashboard.py *>> $log
 if ($LASTEXITCODE -ne 0) { "[$(Get-Date)] 대시보드 빌드 실패 - 중단" | Out-File $log -Append -Encoding utf8; exit 1 }
 
-$prompt = Get-Content (Join-Path $root 'notion_sync_prompt.md') -Raw -Encoding utf8
-$prompt = $prompt.Replace('{{DASHBOARD_URL}}', (Get-Content (Join-Path $proj 'out\dashboard_url.txt') -Raw).Trim())
-$tools = 'Read,ToolSearch,mcp__claude_ai_Notion__notion-query-data-sources,mcp__claude_ai_Notion__notion-create-pages,mcp__claude_ai_Notion__notion-update-page,mcp__claude_ai_Notion__notion-move-pages,mcp__claude_ai_Notion__notion-fetch,mcp__claude_ai_Notion__notion-update-data-source,mcp__notion__notion-query-data-sources,mcp__notion__notion-create-pages,mcp__notion__notion-update-page,mcp__notion__notion-move-pages,mcp__notion__notion-fetch,mcp__notion__notion-update-data-source'
-"[$(Get-Date)] 게시·Notion 동기화" | Out-File $log -Append -Encoding utf8
-claude -p $prompt --allowedTools $tools *>> $log
-
 # 폰(GitHub 페이지)용 갱신: index.html 한 파일만 복사·커밋·올림
 "[$(Get-Date)] 폰용 게시" | Out-File $log -Append -Encoding utf8
 Copy-Item (Join-Path $proj 'out\dashboard\index.html') (Join-Path $proj 'index.html') -Force
@@ -38,6 +32,16 @@ git add index.html *>> $log
 git commit -m "주간 자동 갱신 $(Get-Date -Format 'yyyy-MM-dd')" -- index.html *>> $log
 git push origin main *>> $log
 if ($LASTEXITCODE -ne 0) { "[$(Get-Date)] 폰용 게시 실패 - 다음 실행 때 재시도" | Out-File $log -Append -Encoding utf8; exit 1 }
+
+# Information 앱의 '행사정보' 탭용 갱신: out\event.html 한 파일만 복사·커밋·올림
+"[$(Get-Date)] Information 게시" | Out-File $log -Append -Encoding utf8
+$info = 'E:\12. 일반Project\Information'
+Copy-Item (Join-Path $proj 'out\dashboard\index.html') (Join-Path $info 'out\event.html') -Force
+Set-Location $info
+git add out/event.html *>> $log
+git commit -m "행사정보 주간 자동 갱신 $(Get-Date -Format 'yyyy-MM-dd')" -- out/event.html *>> $log
+git push origin main *>> $log
+if ($LASTEXITCODE -ne 0) { "[$(Get-Date)] Information 게시 실패 - 다음 실행 때 재시도" | Out-File $log -Append -Encoding utf8; exit 1 }
 
 "[$(Get-Date)] 완료" | Out-File $log -Append -Encoding utf8
 Set-Content $marker (Get-Date -Format 'yyyy-MM-dd HH:mm') -Encoding utf8

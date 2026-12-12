@@ -74,6 +74,46 @@ FIRECRAWL_SOURCES = [
     ("KIAT", "공공기관", "https://www.kiat.or.kr/front/user/main.do", "biweekly"),
     ("KEIT", "공공기관", "https://www.keit.re.kr/menu.es?mid=a10301010000", "biweekly"),
     ("스마트제조혁신추진단", "공공기관", "https://www.smart-factory.kr", "biweekly"),
+    # ---- 2026-12-12 추가 (자동차·부품·SW·AI 업무용). 주소는 사이트를 열어 확인했고, 읽기 결과는 다음 월요일 수집 때 확인.
+    # 자동차·부품 기관
+    ("KAICA 행사일정", "자동차기관", "https://www.kaica.or.kr/schedule"),
+    ("KAICA 세미나", "자동차기관", "https://www.kaica.or.kr/seminar"),
+    ("JIAT 자동차융합기술원", "자동차기관", "https://www.jiat.re.kr/"),
+    ("광주미래차모빌리티진흥원", "자동차기관", "https://gigca.or.kr/bbs/?b_id=green_notice&mn=1136&site=basic"),
+    # 산업협회 (배터리·반도체·로봇·스마트제조)
+    ("한국배터리산업협회", "산업협회", "http://kbia.or.kr/openEvent.do"),
+    ("한국반도체산업협회", "산업협회", "https://www.ksia.or.kr/eventKSIA.php?data_tab=1"),
+    ("한국AI·로봇산업협회", "산업협회", "https://www.korearobot.or.kr/main.htm", "biweekly"),
+    ("한국산업지능화협회 행사", "산업협회", "https://event.koiia.or.kr/", "biweekly"),
+    ("한국산업지능화협회 교육", "산업협회", "https://kosmia.or.kr/page/?M2_IDX=22079&SCL_CODE=0xthx5a7", "biweekly"),
+    # 표준·품질·생산성·정보통신 교육
+    ("한국표준협회", "교육·표준기관", "https://www.ksa.or.kr/", "biweekly"),
+    ("한국품질재단", "교육·표준기관", "https://kfqedu.or.kr/_eduOpen/eduOpen_02.aspx", "biweekly"),
+    ("한국생산성본부", "교육·표준기관", "https://www.kpc.or.kr/kpc/PTWHP002_edu_001.do", "biweekly"),
+    ("TTA", "교육·표준기관", "https://www.tta.or.kr/tta", "biweekly"),
+    # 중소기업 지원·R&D
+    ("중소벤처기업진흥공단", "중소기업지원", "https://www.kosmes.or.kr/", "biweekly"),
+    ("중소기업기술정보진흥원", "중소기업지원", "https://www.tipa.or.kr/s040101", "biweekly"),
+    ("경기도경제과학진흥원", "중소기업지원", "https://www.gbsa.or.kr/", "biweekly"),
+    ("경기테크노파크", "중소기업지원", "https://www.gtp.or.kr/", "biweekly"),
+    # 지역 테크노파크 (자동차부품 사업)
+    ("부산테크노파크", "지역테크노파크", "https://www.btp.or.kr", "biweekly"),
+    ("울산테크노파크", "지역테크노파크", "https://www.utp.or.kr", "biweekly"),
+    ("광주테크노파크", "지역테크노파크", "https://www.gjtp.or.kr", "biweekly"),
+    ("전북테크노파크", "지역테크노파크", "https://www.jbtp.or.kr", "biweekly"),
+    ("경북테크노파크", "지역테크노파크", "https://www.gbtp.or.kr", "biweekly"),
+    ("경남테크노파크", "지역테크노파크", "https://www.gntp.or.kr", "biweekly"),
+    ("충남테크노파크", "지역테크노파크", "https://www.ctp.or.kr", "biweekly"),
+    ("대구테크노파크", "지역테크노파크", "https://www.dgtp.or.kr", "biweekly"),
+    # 전시장 (지방)
+    ("CECO 창원컨벤션센터", "전시장", "https://www.ceco.co.kr/bbx/board.php?bx_table=01_01"),
+    ("UECO 울산전시컨벤션센터", "전시장", "https://www.ueco.or.kr/"),
+    ("송도컨벤시아", "전시장", "https://www.songdoconvensia.com/"),
+    ("제주ICC", "전시장", "https://www.iccjeju.co.kr/"),
+    # 매체 (뉴스가 섞여 행사 수율이 낮아 격주)
+    ("AI타임스", "언론사", "https://www.aitimes.com/", "biweekly"),
+    ("e4ds", "언론사", "https://www.e4ds.com/e4ds_notice.asp", "biweekly"),
+    ("오토데일리", "언론사", "https://www.autodaily.co.kr/", "biweekly"),
 ]
 # 목록 URL을 못 찾았거나 차단되어 꺼 둔 곳 (0건 또는 403):
 #   GEP 국내전시(gep.or.kr), 페스타(festa.io), ZDNet Korea(403)
@@ -81,19 +121,20 @@ FIRECRAWL_SOURCES = [
 ONOFFMIX_QUERIES = ["자율주행", "SDV", "전기차", "배터리", "이차전지", "전고체", "BMS", "폐배터리",
                     "충전 인프라", "ESS", "수소차", "수소 모빌리티", "연료전지", "수소충전소", "자동차", "모빌리티", "반도체",
                     "기능안전", "AUTOSAR", "ASPICE", "사이버보안", "생성형 AI", "AI 에이전트",
-                    "제조 AI", "피지컬 AI", "스마트팩토리", "디지털 전환", "AX", "LLM"]
+                    "제조 AI", "피지컬 AI", "스마트팩토리", "디지털 전환", "AX", "LLM",
+                    "자동차 부품", "IATF", "스마트공장", "로봇", "클라우드", "AI 에이전트", "AIDC", "탄소중립", "CBAM", "OTA", "라이다", "V2X", "국가 R&D"]
 
 # ---------------------------------------------------------------- 분류 규칙
 TAG_PATTERNS = eventus_search.TAG_PATTERNS
 AUTO_TAGS = {"자율주행", "SDV", "전기차", "배터리", "수소차", "E/E아키텍처", "ECU", "AUTOSAR", "차량용반도체",
-             "ASPICE", "ISO26262", "SOTIF", "ISO21434", "CMMI"}
+             "ASPICE", "ISO26262", "SOTIF", "ISO21434", "CMMI", "자동차부품"}
 
 # 행사 성격: 위에서부터 먼저 맞는 것을 쓴다
 ACAD_PATTERN = r"학술대회|학술회의|학술발표회"
 CONF_PATTERN = r"컨퍼런스|콘퍼런스|Conference|포럼|Forum|서밋|Summit|심포지엄|\bCON\b"
 KIND_RULES = [
     ("학술대회", ACAD_PATTERN),
-    ("전시회", r"전시회|박람회|엑스포|EXPO|\bSHOW\b|\bFair\b|페어|산업전|대전\b|쇼\b"),
+    ("전시회", r"전시회|박람회|엑스포|EXPO|(?<![A-Za-z])SHOW(?![A-Za-z])|(?<![A-Za-z])Fair(?![A-Za-z])|페어|산업전|대전\b|쇼\b"),
     ("컨퍼런스·포럼", CONF_PATTERN),
     ("웨비나", r"웨비나|Webinar|온라인\s*세미나|라이브"),
     ("세미나명시", r"세미나"),  # 제목에 '세미나'가 명시되면 '교육' 단어가 섞여도 세미나 (제목만 봄)
@@ -106,21 +147,40 @@ KIND_TO_NOTION = {"학술대회": "컨퍼런스", "전시회": "전시회", "컨
 
 # 업계 행사가 아닌 구직·국비과정·소비자 대상 항목
 NOISE = re.compile(
-    r"취업|채용|구직|이직|면접|자소서|국비|부트캠프|훈련생|수강생\s*모집|교육생\s*모집|공모전|"
-    r"K-Digital|수당|청년취업|개강|생활기술|숏폼|영상편집|웹디자인|퍼블리셔|UI/UX|대외활동|서포터즈|"
+    r"취업|채용|구직|이직|면접|자소서|국비|공모전|"
+    r"K-Digital|수당|청년취업|생활기술|숏폼|영상편집|웹디자인|퍼블리셔|UI/UX|대외활동|서포터즈|"
     r"경진대회|챌린지|공모|\b대회\b|참가기업\s*모집|기업\s*모집|수요조사|소상공인|시니어|아두이노|"
     r"제미나이.*특강|브랜딩|인사노무|노사관계|MZ세대|온보딩|투자자|혁신대상|"
     r"참관객?\s*(사전)?\s*등록|관람객?\s*(사전)?\s*등록|"  # 본행사와 별도로 잡히는 참관(관람) 등록 안내 게시물
-    r"IR\s*피칭|IR\s*Day|데모\s*데이|피칭\s*데이|"  # 단순 IR·투자 피칭 행사
-    r"(?i:신청\s*open)|참가\s*신청\s*오픈|"  # 단순 참가신청 안내(행사 자체 정보 없음)
+    r"IR\s*피칭|IR\s*Day|데모\s*데이|피칭\s*데이|"
+    r"투자\s*유치|투자\s*설명회|투자\s*상담회|투자\s*로드쇼|펀딩|"  # 투자자 모으는 행사  # 단순 IR·투자 피칭 행사
+    r"크레딧\s*지급|(?i:신청\s*open)|참가\s*신청\s*오픈|"  # 단순 참가신청 안내(행사 자체 정보 없음)
     r"[<>|]\s*/")  # 파싱이 깨진 제목
+# 수강 모집 안내류: 자동차 분야 태그가 붙은 행사(예: 10BASE-T1S 교육)는 살리고, 그 밖에는 잡음으로 본다
+SOFT_NOISE = re.compile(r"부트캠프|훈련생|수강생\s*모집|교육생\s*모집|개강")
 MAX_SPAN_DAYS = 14
 # AI 관련 '교육'·'세미나' 중 업계 기술 행사가 아닌 직무교육류 (자동차 분야 태그가 붙은 행사는 제외 대상 아님)
-EDU_EXCLUDE = re.compile(r"마케팅|HRD|인적자원|디자인|재직자|자격증|자격\s*취득", re.I)
+EDU_EXCLUDE = re.compile(r"마케팅|HRD|인적자원|디자인|재직자|자격증|자격\s*취득|"
+                         r"프롬프트|제미나이|Gemini|ChatGPT|챗GPT|카드뉴스|SNS|숏폼|원데이\s*클래스|왕초보|초보|입문|장기과정|콘텐츠\s*제작|유튜브|블로그|노코드", re.I)
+
+
+def mark_daejeon_city(text):
+    """'대전'이 도시 이름이면 '대전시'로 바꿔 판정용 글에서만 구분한다.
+    '반도체대전'·'미래차 대전 2026'처럼 큰 행사를 뜻하는 '대전'은 그대로 둔다(전시회 판정)."""
+    def fix(m):
+        before = text[m.start() - 1] if m.start() else ""
+        after = text[m.end():].lstrip()[:1]             # 뒤따르는 공백은 건너뛰고 본다
+        if re.match(r"[0-9A-Za-z가-힣]", before):       # 앞 글자에 붙은 '○○대전' -> 행사
+            return m.group(0)
+        if before == " " and (after == "" or re.match(r"[0-9)\]\-~·,]", after)):   # '○○ 대전 2026' -> 행사
+            return m.group(0)
+        return "대전시"                                  # 그 밖에는 도시 이름
+    return re.sub(r"대전(?![가-힣])", fix, text)
 
 
 def classify_kind(title, hint="", online=""):
-    text = f"{title} {hint}"
+    title = mark_daejeon_city(title)
+    text = f"{title} {mark_daejeon_city(hint)}"
     for kind, pat in KIND_RULES:
         if kind == "세미나명시":
             if re.search(pat, title):
@@ -142,7 +202,7 @@ def tag_event(title, desc=""):
 
 # 전시장 일정은 행사명이 짧아(예: "KES 2026") 세부 키워드가 없으므로 넓은 기술 키워드로 판정
 EXPO_BROAD = [
-    ("AI일반", r"인공지능|\bAI\b"),
+    ("AI일반", r"인공지능|(?<![A-Za-z])AI(?![A-Za-z])"),
     ("SDV", r"\bFIX\b|미래혁신기술"),  # 엑스코 FIX(미래모빌리티엑스포와 동시 개최)
     ("제조AI", r"제조|기계|소재|로봇|자동화"),
     ("차량용반도체", r"반도체|전자전|전자\s*부품"),
@@ -157,6 +217,9 @@ SOURCE_DEFAULT_TAG = {
     "KATECH 교육": "SDV", "KATECH": "SDV", "KAMA": "SDV", "KSAE": "SDV", "KSAE 연간일정": "SDV",
     "대한기계학회": "SDV", "한국자동차공학한림원": "SDV", "한국자동차모빌리티안전학회": "SDV",
     "한국정보과학회": "AI일반", "한국인공지능학회": "AI일반",
+    "KAICA 행사일정": "자동차부품", "KAICA 세미나": "자동차부품", "JIAT 자동차융합기술원": "SDV",
+    "광주미래차모빌리티진흥원": "SDV", "한국배터리산업협회": "배터리", "한국AI·로봇산업협회": "로봇",
+    "한국산업지능화협회 행사": "스마트제조", "한국산업지능화협회 교육": "스마트제조",
 }
 
 
@@ -349,6 +412,10 @@ CHANGE_DETECT = {
     "한국자동차모빌리티안전학회", "한국인공지능학회", "KOSA 행사", "KOSA 교육", "한국인공지능협회",
     "KIoT", "대한상공회의소", "한국경제인협회", "전자신문", "파이낸셜뉴스", "디지털데일리",
     "NIPA", "NIA", "KIAT", "KEIT",
+    # 2026-12-12 추가 수집처 중 받은 화면이 8초 간격 두 번 같았고 내용이 서버에서 그려지는 곳
+    "KAICA 세미나", "JIAT 자동차융합기술원", "한국AI·로봇산업협회", "한국품질재단", "한국생산성본부", "TTA",
+    "중소기업기술정보진흥원", "부산테크노파크", "울산테크노파크", "광주테크노파크", "전북테크노파크",
+    "경남테크노파크", "충남테크노파크", "대구테크노파크",
 }
 FULL_REFRESH_DAYS = 28  # 바뀐 게 없어도 이 기간마다 한 번은 firecrawl로 전부 새로 읽는다
 HASH_PATH = os.path.join(DATA, "page_hash.json")
@@ -492,6 +559,8 @@ def finalize(raw, today, days, log):
             reason = "장기과정"
         elif NOISE.search(ev["title"]):
             reason = "잡음"
+        elif SOFT_NOISE.search(ev["title"]) and not set(tag_event(ev["title"], ev.get("desc", ""))) & AUTO_TAGS:
+            reason = "잡음"
         # 학회·기관 공지 게시판의 "OO학술대회 오픈/등록/신청/접수 안내"류는 행사 자체가
         # 아니라 접수 시작을 알리는 게시물이며, 게시일이 개최일로 잘못 추출되기 쉽다.
         # 실제 개최일은 학회 공식 일정 페이지에서 별도로 수집하므로 이런 공지는 제외한다.
@@ -501,7 +570,7 @@ def finalize(raw, today, days, log):
         tags = tag_event(ev["title"], ev.get("desc", "")) if not reason else []
         if not reason and not tags and ev["group"] == "전시장":
             tags = tag_expo(ev["title"])
-        if not reason and not tags and ev["group"] in ("자동차기관", "학회"):
+        if not reason and not tags and ev["group"] in ("자동차기관", "학회", "산업협회"):
             tags = tag_expo(ev["title"])
             if not tags and ev["source"] in SOURCE_DEFAULT_TAG:
                 tags = [SOURCE_DEFAULT_TAG[ev["source"]]]

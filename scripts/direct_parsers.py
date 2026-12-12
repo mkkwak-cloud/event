@@ -119,6 +119,46 @@ def exco(h, base):
     return out
 
 
+
+def ceco(h, base):
+    """창원컨벤션센터 행사안내 카드 목록 (제목·기간·전시장·분류가 카드 안에 있다)."""
+    out = []
+    for li in re.findall(r"(?s)<li class=\"gall_li[^\"]*\">(.*?)</li>", h):
+        a = re.search(r'<a href="([^"]+)"', li)
+        t = re.search(r'<div class="bo_tit">(.*?)</div>', li, re.S)
+        d = re.search(r'<div class="gall_ev_date">(.*?)</div>', li, re.S)
+        if not (a and t and d):
+            continue
+        place = re.search(r'<div class="gall_place">(.*?)</div>', li, re.S)
+        cate = re.search(r'<span class="evct\d bo_cate_link">(.*?)</span>', li, re.S)
+        out.append(_item(_t(t.group(1)), _dates(_t(d.group(1))), "창원컨벤션센터 " + (_t(place.group(1)) if place else "").strip(),
+                         urllib.parse.urljoin(base, htmllib.unescape(a.group(1))), _t(cate.group(1)) if cate else ""))
+    return out
+
+
+def kaica_calendar(h, base):
+    """KAICA 행사일정은 달력이 자바스크립트로 그려져서 화면에는 행사가 없다. 달력이 부르는 주소를 직접 불러 JSON으로 받는다."""
+    import json
+    import urllib.request
+    from datetime import date, timedelta
+    today = date.today()
+    body = urllib.parse.urlencode({
+        "bo_table": "schedule", "sca": "", "timeZone": "KST",
+        "start": today.isoformat() + "T00:00:00+09:00",
+        "end": (today + timedelta(days=150)).isoformat() + "T00:00:00+09:00"}).encode()
+    req = urllib.request.Request(
+        "https://www.kaica.or.kr/theme/kaica/skin/board/calendar/get-events.php?bo_table=schedule&sca=",
+        data=body, headers={"User-Agent": "Mozilla/5.0"})
+    rows = json.loads(urllib.request.urlopen(req, timeout=30).read().decode("utf-8")).get("rows", [])
+    out = []
+    for r in rows:
+        title = re.sub(r"^\[KAICA\]\s*", "", r.get("title", "")).strip()
+        s, e = (r.get("start") or "")[:10], (r.get("end") or "")[:10]
+        if title and s:
+            out.append(_item(title, [s, e or s], "자동차산업회관", r.get("url") or "https://www.kaica.or.kr/schedule", "세미나", "한국자동차산업협동조합"))
+    return out
+
+
 DIRECT_PARSERS = {
     "코엑스": coex,
     "엑스코": exco,
@@ -127,4 +167,6 @@ DIRECT_PARSERS = {
     "대한기계학회": ksme,
     "KSAE 연간일정": ksae_schedule,
     "대한상공회의소": korcham,
+    "CECO 창원컨벤션센터": ceco,
+    "KAICA 행사일정": kaica_calendar,
 }
